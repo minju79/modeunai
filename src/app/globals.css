@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0c0a09;
+  --background-elevated: #161310;
+  --surface: #1c1815;
+  --surface-border: #2c2520;
+  --foreground: #f3ede2;
+  --foreground-muted: #a89d8c;
+  --gold: #d9b25c;
+  --gold-bright: #f2c94c;
+  --gold-dim: #8a6f33;
+  --destructive: #e0584a;
+  --ring: #d9b25c;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-dim: var(--gold-dim);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+
+  --font-display: var(--font-cinzel);
+  --font-body: var(--font-josefin);
+  --font-data: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--gold-dim);
+  color: var(--foreground);
+}
+
+@keyframes seal-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-seal-sweep {
+  animation: seal-sweep 6s linear infinite;
 }
